@@ -4,160 +4,115 @@
 
 <!-- HERO -->
 <section class="lp-hero">
-    <div class="lp-hero-overlay">
-        <MudContainer MaxWidth="MaxWidth.Large">
-            <MudText Typo="Typo.h2" Class="lp-hero-title">
-                Shaping Narratives.<br />Building Bridges.
-            </MudText>
-            <MudText Typo="Typo.h6" Class="lp-hero-subtitle">
-                Strategic public relations and international affairs consulting<br />
-                for organizations that want to make an impact.
-            </MudText>
-            <MudStack Row="true" Spacing="3" Class="mt-8">
-                <MudButton Href="/services" Variant="Variant.Filled" Size="Size.Large"
-                           Style="background-color:#C9A84C;color:#0D1B2A;font-weight:700;padding:14px 36px;">
-                    Our Services
-                </MudButton>
-                <MudButton Href="/contact" Variant="Variant.Outlined" Size="Size.Large"
-                           Style="border-color:#fff;color:#fff;font-weight:600;padding:14px 36px;">
-                    Get in Touch
-                </MudButton>
-            </MudStack>
-        </MudContainer>
+    <div class="lp-container">
+        <div class="lp-hero__content">
+            <span class="lp-badge">Sarajevo · Est. 2014</span>
+            <h1 class="lp-hero__title">
+                Strategic PR &<br />International Affairs
+            </h1>
+            <p class="lp-hero__subtitle">
+                We help organizations shape narratives, build relationships,<br class="lp-br-hide" />
+                and make an impact across borders.
+            </p>
+            <div class="lp-hero__actions">
+                <a href="/services" class="lp-btn lp-btn--primary">Our Services</a>
+                <a href="/contact" class="lp-btn lp-btn--ghost">Get in Touch</a>
+            </div>
+        </div>
+        <div class="lp-hero__visual">
+            <div class="lp-hero__card lp-hero__card--1">
+                <span class="lp-hero__card-label">Clients Served</span>
+                <span class="lp-hero__card-value">150+</span>
+            </div>
+            <div class="lp-hero__card lp-hero__card--2">
+                <span class="lp-hero__card-label">Countries Reached</span>
+                <span class="lp-hero__card-value">30+</span>
+            </div>
+            <div class="lp-hero__card lp-hero__card--3">
+                <span class="lp-hero__card-label">Years Active</span>
+                <span class="lp-hero__card-value">10+</span>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- STATS -->
-<section style="background:#0D1B2A;padding:48px 0;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <MudGrid Justify="Justify.Center">
-            @foreach (var stat in _stats)
+<!-- ABOUT STRIP -->
+<section class="lp-section lp-section--white">
+    <div class="lp-container lp-split">
+        <div class="lp-split__text">
+            <span class="lp-overline">Who We Are</span>
+            <h2 class="lp-heading">A Sarajevo agency with a global perspective</h2>
+            <p class="lp-body">
+                Login Public is a premier public relations and international affairs consultancy led by <strong>Nermin Ruvić</strong>. We combine deep regional expertise in the Western Balkans with an extensive international network to help our clients navigate complex communication landscapes.
+            </p>
+            <a href="/about" class="lp-link">Learn more about us →</a>
+        </div>
+        <div class="lp-split__values">
+            @foreach (var v in _values)
             {
-                <MudItem xs="6" sm="3" Class="text-center">
-                    <MudText Typo="Typo.h3" Style="color:#C9A84C;font-weight:700;font-family:'Playfair Display',serif;">@stat.Value</MudText>
-                    <MudText Typo="Typo.body2" Style="color:#9EAAB5;margin-top:4px;">@stat.Label</MudText>
-                </MudItem>
+                <div class="lp-value-item">
+                    <div class="lp-value-item__icon">@v.Emoji</div>
+                    <div>
+                        <h4 class="lp-value-item__title">@v.Title</h4>
+                        <p class="lp-value-item__desc">@v.Desc</p>
+                    </div>
+                </div>
             }
-        </MudGrid>
-    </MudContainer>
-</section>
-
-<!-- ABOUT PREVIEW -->
-<section style="padding:96px 0;background:#fff;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <MudGrid Spacing="6" Style="align-items:center;">
-            <MudItem xs="12" md="6">
-                <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">WHO WE ARE</MudText>
-                <MudText Typo="Typo.h3" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin:12px 0 24px;">
-                    A Sarajevo-Based Agency with a Global Perspective
-                </MudText>
-                <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;margin-bottom:16px;">
-                    Login Public is a premier public relations and international affairs agency headquartered in Sarajevo, Bosnia and Herzegovina. Led by Nermin Ruvić, our team combines deep regional expertise with a broad international network.
-                </MudText>
-                <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;margin-bottom:32px;">
-                    We help organizations navigate complex communication landscapes, build meaningful relationships with stakeholders, and achieve their strategic objectives across borders.
-                </MudText>
-                <MudButton Href="/about" Variant="Variant.Outlined" Size="Size.Large"
-                           Style="border-color:#0D1B2A;color:#0D1B2A;font-weight:600;">
-                    Learn More About Us
-                </MudButton>
-            </MudItem>
-            <MudItem xs="12" md="6">
-                <MudGrid Spacing="3">
-                    @foreach (var value in _values)
-                    {
-                        <MudItem xs="6">
-                            <MudPaper Elevation="0" Class="lp-value-card">
-                                <MudIcon Icon="@value.Icon" Style="color:#C9A84C;font-size:2rem;margin-bottom:12px;" />
-                                <MudText Typo="Typo.subtitle1" Style="font-weight:700;color:#0D1B2A;margin-bottom:6px;">@value.Title</MudText>
-                                <MudText Typo="Typo.body2" Style="color:#718096;">@value.Description</MudText>
-                            </MudPaper>
-                        </MudItem>
-                    }
-                </MudGrid>
-            </MudItem>
-        </MudGrid>
-    </MudContainer>
-</section>
-
-<!-- SERVICES PREVIEW -->
-<section style="padding:96px 0;background:#F7F8FA;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <div class="text-center" style="margin-bottom:56px;">
-            <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">WHAT WE DO</MudText>
-            <MudText Typo="Typo.h3" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin-top:12px;">
-                Our Core Services
-            </MudText>
         </div>
-        <MudGrid Spacing="4">
-            @foreach (var svc in _services)
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="lp-section lp-section--gray">
+    <div class="lp-container">
+        <div class="lp-section__header">
+            <span class="lp-overline">What We Do</span>
+            <h2 class="lp-heading">Core Services</h2>
+        </div>
+        <div class="lp-services-grid">
+            @foreach (var s in _services)
             {
-                <MudItem xs="12" sm="6" md="4">
-                    <MudPaper Elevation="1" Class="lp-service-card">
-                        <div class="lp-service-icon-wrap">
-                            <MudIcon Icon="@svc.Icon" Style="color:#C9A84C;font-size:2.2rem;" />
-                        </div>
-                        <MudText Typo="Typo.h6" Style="font-weight:700;color:#0D1B2A;margin:16px 0 10px;">@svc.Title</MudText>
-                        <MudText Typo="Typo.body2" Style="color:#718096;line-height:1.7;">@svc.Description</MudText>
-                    </MudPaper>
-                </MudItem>
+                <div class="lp-service-tile">
+                    <div class="lp-service-tile__num">@s.Num</div>
+                    <h3 class="lp-service-tile__title">@s.Title</h3>
+                    <p class="lp-service-tile__desc">@s.Desc</p>
+                    <a href="/services" class="lp-service-tile__link">Learn more →</a>
+                </div>
             }
-        </MudGrid>
-        <div class="text-center" style="margin-top:48px;">
-            <MudButton Href="/services" Variant="Variant.Filled" Size="Size.Large"
-                       Style="background-color:#0D1B2A;color:#fff;font-weight:600;padding:14px 40px;">
-                View All Services
-            </MudButton>
         </div>
-    </MudContainer>
+    </div>
 </section>
 
-<!-- CTA -->
-<section style="padding:96px 0;background:#0D1B2A;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <div class="text-center">
-            <MudText Typo="Typo.h3" Style="font-family:'Playfair Display',serif;color:#fff;font-weight:700;margin-bottom:20px;">
-                Ready to Elevate Your Public Presence?
-            </MudText>
-            <MudText Typo="Typo.body1" Style="color:#9EAAB5;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto;">
-                Let's discuss how Login Public can help your organization achieve its communication and international relations goals.
-            </MudText>
-            <MudButton Href="/contact" Variant="Variant.Filled" Size="Size.Large"
-                       Style="background-color:#C9A84C;color:#0D1B2A;font-weight:700;padding:16px 48px;">
-                Start a Conversation
-            </MudButton>
+<!-- CTA STRIP -->
+<section class="lp-cta-strip">
+    <div class="lp-container lp-cta-strip__inner">
+        <div>
+            <h2 class="lp-cta-strip__title">Ready to elevate your public presence?</h2>
+            <p class="lp-cta-strip__sub">Let's talk about what Login Public can do for your organization.</p>
         </div>
-    </MudContainer>
+        <a href="/contact" class="lp-btn lp-btn--white">Start a Conversation</a>
+    </div>
 </section>
 
 @code {
-    record Stat(string Value, string Label);
-    record Value(string Icon, string Title, string Description);
-    record Service(string Icon, string Title, string Description);
+    record ValueItem(string Emoji, string Title, string Desc);
+    record ServiceItem(string Num, string Title, string Desc);
 
-    readonly Stat[] _stats =
+    readonly ValueItem[] _values =
     [
-        new("10+", "Years of Experience"),
-        new("150+", "Clients Served"),
-        new("30+", "Countries Reached"),
-        new("500+", "Campaigns Delivered"),
+        new("🌍", "Global Reach", "Networks across Europe, the Western Balkans, and beyond."),
+        new("🎯", "Strategic Focus", "Every recommendation is grounded in research and context."),
+        new("🤝", "Partnership", "We work as an extension of your team."),
+        new("✦", "Integrity", "Transparent, ethical, and accountable in every engagement."),
     ];
 
-    readonly Value[] _values =
+    readonly ServiceItem[] _services =
     [
-        new(Icons.Material.Filled.Verified, "Integrity", "We operate with full transparency and ethical standards."),
-        new(Icons.Material.Filled.Public, "Global Reach", "Connected networks across Europe and beyond."),
-        new(Icons.Material.Filled.Lightbulb, "Innovation", "Fresh, data-driven approaches to every challenge."),
-        new(Icons.Material.Filled.Handshake, "Partnership", "We become an extension of your team."),
-    ];
-
-    readonly Service[] _services =
-    [
-        new(Icons.Material.Filled.Campaign, "Strategic Communications", "Crafting compelling messages that resonate with your target audiences across all channels."),
-        new(Icons.Material.Filled.Language, "International Affairs", "Navigating geopolitical landscapes and building cross-border partnerships with confidence."),
-        new(Icons.Material.Filled.Newspaper, "Media Relations", "Building and maintaining strong relationships with key media outlets and journalists."),
-        new(Icons.Material.Filled.BarChart, "Crisis Management", "Protecting your reputation when it matters most with rapid, coordinated response strategies."),
-        new(Icons.Material.Filled.Groups, "Stakeholder Engagement", "Identifying and engaging the people and organizations that matter most to your success."),
-        new(Icons.Material.Filled.TrendingUp, "Brand Positioning", "Defining and communicating your unique value proposition to stand out in competitive markets."),
+        new("01", "Strategic Communications", "Message development, campaign strategy, and multi-channel execution tailored to your audiences."),
+        new("02", "International Affairs", "EU affairs, geopolitical analysis, and cross-border relationship management across Europe."),
+        new("03", "Media Relations", "Building and sustaining relationships with key journalists and media outlets."),
+        new("04", "Crisis Management", "Rapid, coordinated response strategies to protect and restore your reputation."),
+        new("05", "Stakeholder Engagement", "Identifying and engaging the people and organizations critical to your success."),
+        new("06", "Brand Positioning", "Defining and communicating your unique value proposition in competitive markets."),
     ];
 }

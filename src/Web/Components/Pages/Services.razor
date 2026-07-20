@@ -2,153 +2,108 @@
 
 <PageTitle>Services — Login Public</PageTitle>
 
-<!-- PAGE HEADER -->
-<section class="lp-page-header">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">WHAT WE OFFER</MudText>
-        <MudText Typo="Typo.h2" Style="font-family:'Playfair Display',serif;color:#fff;font-weight:700;margin-top:12px;">
-            Our Services
-        </MudText>
-        <MudText Typo="Typo.h6" Style="color:#9EAAB5;margin-top:16px;max-width:600px;">
-            Comprehensive public relations and international affairs solutions tailored to your organization's unique needs and goals.
-        </MudText>
-    </MudContainer>
+<section class="lp-page-hero">
+    <div class="lp-container">
+        <span class="lp-overline lp-overline--light">What We Offer</span>
+        <h1 class="lp-page-hero__title">Our Services</h1>
+        <p class="lp-page-hero__sub">
+            Comprehensive PR and international affairs solutions tailored to your organization's unique needs.
+        </p>
+    </div>
 </section>
 
 <!-- MAIN SERVICES -->
-<section style="padding:96px 0;background:#fff;">
-    <MudContainer MaxWidth="MaxWidth.Large">
+<section class="lp-section lp-section--white">
+    <div class="lp-container">
         @foreach (var (svc, i) in _services.Select((s, i) => (s, i)))
         {
-            bool isEven = i % 2 == 0;
-            <MudGrid Spacing="6" Style="margin-bottom:80px;align-items:center;">
-                @if (isEven)
-                {
-                    <MudItem xs="12" md="6">
-                        <div class="lp-service-visual" style="background:@svc.Color">
-                            <MudIcon Icon="@svc.Icon" Style="font-size:5rem;color:#C9A84C;opacity:0.8;" />
-                        </div>
-                    </MudItem>
-                    <MudItem xs="12" md="6">
-                        <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">@svc.Category</MudText>
-                        <MudText Typo="Typo.h4" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin:12px 0 20px;">@svc.Title</MudText>
-                        <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;margin-bottom:24px;">@svc.Description</MudText>
-                        <MudStack Spacing="2">
-                            @foreach (var point in svc.Points)
-                            {
-                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                                    <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="color:#C9A84C;font-size:1.1rem;" />
-                                    <MudText Typo="Typo.body2" Style="color:#4A5568;">@point</MudText>
-                                </MudStack>
-                            }
-                        </MudStack>
-                    </MudItem>
-                }
-                else
-                {
-                    <MudItem xs="12" md="6">
-                        <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">@svc.Category</MudText>
-                        <MudText Typo="Typo.h4" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin:12px 0 20px;">@svc.Title</MudText>
-                        <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;margin-bottom:24px;">@svc.Description</MudText>
-                        <MudStack Spacing="2">
-                            @foreach (var point in svc.Points)
-                            {
-                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                                    <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="color:#C9A84C;font-size:1.1rem;" />
-                                    <MudText Typo="Typo.body2" Style="color:#4A5568;">@point</MudText>
-                                </MudStack>
-                            }
-                        </MudStack>
-                    </MudItem>
-                    <MudItem xs="12" md="6">
-                        <div class="lp-service-visual" style="background:@svc.Color">
-                            <MudIcon Icon="@svc.Icon" Style="font-size:5rem;color:#C9A84C;opacity:0.8;" />
-                        </div>
-                    </MudItem>
-                }
-            </MudGrid>
+            <div class="lp-svc-row @(i % 2 != 0 ? "lp-svc-row--reverse" : "")">
+                <div class="lp-svc-row__visual" style="background:@svc.Bg;">
+                    <span class="lp-svc-row__icon">@svc.Emoji</span>
+                </div>
+                <div class="lp-svc-row__body">
+                    <span class="lp-overline">@svc.Category</span>
+                    <h2 class="lp-heading lp-heading--md">@svc.Title</h2>
+                    <p class="lp-body">@svc.Desc</p>
+                    <ul class="lp-checklist">
+                        @foreach (var point in svc.Points)
+                        {
+                            <li class="lp-checklist__item">@point</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            @if (i < _services.Length - 1)
+            {
+                <hr class="lp-divider" />
+            }
         }
-    </MudContainer>
+    </div>
 </section>
 
 <!-- PROCESS -->
-<section style="padding:96px 0;background:#F7F8FA;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <div class="text-center" style="margin-bottom:56px;">
-            <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">HOW WE WORK</MudText>
-            <MudText Typo="Typo.h3" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin-top:12px;">
-                Our Process
-            </MudText>
+<section class="lp-section lp-section--gray">
+    <div class="lp-container">
+        <div class="lp-section__header">
+            <span class="lp-overline">How We Work</span>
+            <h2 class="lp-heading">Our Process</h2>
         </div>
-        <MudGrid Spacing="4">
+        <div class="lp-process-row">
             @foreach (var (step, idx) in _process.Select((s, i) => (s, i + 1)))
             {
-                <MudItem xs="12" sm="6" md="3">
-                    <div class="lp-process-card">
-                        <div class="lp-process-number">@idx</div>
-                        <MudText Typo="Typo.h6" Style="font-weight:700;color:#0D1B2A;margin:16px 0 10px;">@step.Title</MudText>
-                        <MudText Typo="Typo.body2" Style="color:#718096;line-height:1.7;">@step.Description</MudText>
-                    </div>
-                </MudItem>
+                <div class="lp-process-step">
+                    <div class="lp-process-step__num">@idx</div>
+                    <h3 class="lp-process-step__title">@step.Title</h3>
+                    <p class="lp-process-step__desc">@step.Desc</p>
+                </div>
             }
-        </MudGrid>
-    </MudContainer>
+        </div>
+    </div>
 </section>
 
 <!-- CTA -->
-<section style="padding:80px 0;background:#0D1B2A;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <div class="text-center">
-            <MudText Typo="Typo.h4" Style="font-family:'Playfair Display',serif;color:#fff;font-weight:700;margin-bottom:20px;">
-                Not Sure Which Service You Need?
-            </MudText>
-            <MudText Typo="Typo.body1" Style="color:#9EAAB5;margin-bottom:36px;">
-                Schedule a free 30-minute consultation and we'll help you find the right approach.
-            </MudText>
-            <MudButton Href="/contact" Variant="Variant.Filled" Size="Size.Large"
-                       Style="background-color:#C9A84C;color:#0D1B2A;font-weight:700;padding:14px 40px;">
-                Book a Free Consultation
-            </MudButton>
+<section class="lp-cta-strip">
+    <div class="lp-container lp-cta-strip__inner">
+        <div>
+            <h2 class="lp-cta-strip__title">Not sure which service you need?</h2>
+            <p class="lp-cta-strip__sub">Book a free 30-minute consultation and we'll guide you.</p>
         </div>
-    </MudContainer>
+        <a href="/contact" class="lp-btn lp-btn--white">Book Free Consultation</a>
+    </div>
 </section>
 
 @code {
-    record ServiceItem(string Category, string Icon, string Title, string Description, string[] Points, string Color);
-    record ProcessStep(string Title, string Description);
+    record ServiceItem(string Category, string Emoji, string Title, string Desc, string[] Points, string Bg);
+    record ProcessStep(string Title, string Desc);
 
     readonly ServiceItem[] _services =
     [
-        new("PUBLIC RELATIONS", Icons.Material.Filled.Campaign,
-            "Strategic Communications",
-            "We develop and execute comprehensive communication strategies that align your messaging with your organizational goals. From narrative development to multi-channel campaign management, we ensure your voice is heard clearly and consistently.",
+        new("Public Relations", "📢", "Strategic Communications",
+            "We develop and execute comprehensive communication strategies that align your messaging with your organizational goals — from narrative development to multi-channel campaign management.",
             ["Message development & positioning", "Media campaign strategy", "Content creation & editorial planning", "Communications audits & analysis"],
-            "#EFF6FF"),
+            "#F0F7FF"),
 
-        new("INTERNATIONAL AFFAIRS", Icons.Material.Filled.Language,
-            "International Relations Consulting",
-            "Our international affairs practice helps organizations engage effectively on the global stage. We provide expert guidance on geopolitical dynamics, EU affairs, and cross-border relationship management with a focus on the Western Balkans and European Union.",
+        new("International Affairs", "🌐", "International Relations",
+            "Our international affairs practice helps organizations engage effectively on the global stage, with expert guidance on EU affairs, geopolitical dynamics, and cross-border relationship management.",
             ["EU affairs & policy monitoring", "Diplomatic engagement support", "Cross-border partnership development", "Geopolitical risk analysis"],
-            "#FFF8EE"),
+            "#FFFBF0"),
 
-        new("MEDIA RELATIONS", Icons.Material.Filled.Newspaper,
-            "Media & Press Relations",
-            "We build and maintain strong relationships with journalists, editors, and media outlets across the region and internationally. Our media relations service ensures your story reaches the right audiences through the most credible channels.",
+        new("Media Relations", "📰", "Media & Press Relations",
+            "We build and maintain strong relationships with journalists, editors, and outlets across the region and internationally, ensuring your story reaches the right audiences through the most credible channels.",
             ["Press release writing & distribution", "Media list development & management", "Journalist briefings & interviews", "Editorial placement & op-eds"],
             "#F0FFF4"),
 
-        new("CRISIS MANAGEMENT", Icons.Material.Filled.BarChart,
-            "Crisis Communications",
-            "When reputational challenges arise, speed and strategy are critical. Our crisis communications team provides rapid-response support to protect and restore your organization's reputation, with clear messaging and coordinated stakeholder outreach.",
+        new("Crisis Management", "🛡", "Crisis Communications",
+            "When reputational challenges arise, speed and strategy are critical. Our team provides rapid-response support with clear messaging and coordinated stakeholder outreach.",
             ["Crisis preparedness planning", "Rapid response coordination", "Spokesperson training & media prep", "Post-crisis reputation rebuilding"],
             "#FFF5F5"),
     ];
 
     readonly ProcessStep[] _process =
     [
-        new("Discovery", "We begin with an in-depth consultation to understand your organization, goals, challenges, and stakeholder landscape."),
-        new("Strategy", "We develop a tailored strategic plan with clear objectives, target audiences, key messages, and success metrics."),
-        new("Execution", "Our team implements the strategy with precision, maintaining clear communication and adapting in real time."),
-        new("Evaluation", "We measure results against agreed KPIs and provide detailed reporting with actionable insights for continuous improvement."),
+        new("Discovery", "In-depth consultation to understand your organization, goals, challenges, and stakeholder landscape."),
+        new("Strategy", "Tailored strategic plan with clear objectives, target audiences, key messages, and success metrics."),
+        new("Execution", "Precise implementation with clear communication and real-time adaptation."),
+        new("Evaluation", "Results measured against agreed KPIs with detailed reporting and actionable insights."),
     ];
 }

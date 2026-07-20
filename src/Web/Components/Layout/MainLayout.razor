@@ -5,75 +5,68 @@
 <MudDialogProvider />
 <MudSnackbarProvider />
 
-<MudLayout>
-    <MudAppBar Elevation="2" Style="background-color:#0D1B2A;">
-        <MudLink Href="/" Underline="Underline.None">
-            <MudText Typo="Typo.h6" Style="color:#C9A84C;font-family:'Playfair Display',serif;font-weight:700;letter-spacing:1px;">
-                LOGIN PUBLIC
-            </MudText>
-        </MudLink>
-        <MudSpacer />
-        <MudHidden Breakpoint="Breakpoint.SmAndDown">
-            <MudButton Href="/" Color="Color.Inherit" Variant="Variant.Text" Class="nav-btn">Home</MudButton>
-            <MudButton Href="/about" Color="Color.Inherit" Variant="Variant.Text" Class="nav-btn">About</MudButton>
-            <MudButton Href="/services" Color="Color.Inherit" Variant="Variant.Text" Class="nav-btn">Services</MudButton>
-            <MudButton Href="/contact" Variant="Variant.Filled" Style="background-color:#C9A84C;color:#0D1B2A;font-weight:600;margin-left:8px;">Contact Us</MudButton>
-        </MudHidden>
-        <MudHidden Breakpoint="Breakpoint.MdAndUp">
-            <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" OnClick="ToggleDrawer" />
-        </MudHidden>
-    </MudAppBar>
+<div class="lp-layout">
+    <header class="lp-nav @(_scrolled ? "lp-nav--scrolled" : "")">
+        <div class="lp-nav__inner">
+            <a href="/" class="lp-nav__logo">Login Public</a>
+            <nav class="lp-nav__links lp-nav__links--desktop">
+                <a href="/" class="lp-nav__link">Home</a>
+                <a href="/about" class="lp-nav__link">About</a>
+                <a href="/services" class="lp-nav__link">Services</a>
+                <a href="/contact" class="lp-nav__cta">Contact Us</a>
+            </nav>
+            <button class="lp-nav__burger" @onclick="ToggleMenu" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
 
-    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2" Variant="DrawerVariant.Temporary">
-        <MudNavMenu>
-            <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
-            <MudNavLink Href="/about" Icon="@Icons.Material.Filled.Info">About</MudNavLink>
-            <MudNavLink Href="/services" Icon="@Icons.Material.Filled.WorkOutline">Services</MudNavLink>
-            <MudNavLink Href="/contact" Icon="@Icons.Material.Filled.Mail">Contact</MudNavLink>
-        </MudNavMenu>
-    </MudDrawer>
+    @if (_menuOpen)
+    {
+        <div class="lp-mobile-menu">
+            <button class="lp-mobile-menu__close" @onclick="ToggleMenu">✕</button>
+            <a href="/" class="lp-mobile-menu__link" @onclick="ToggleMenu">Home</a>
+            <a href="/about" class="lp-mobile-menu__link" @onclick="ToggleMenu">About</a>
+            <a href="/services" class="lp-mobile-menu__link" @onclick="ToggleMenu">Services</a>
+            <a href="/contact" class="lp-mobile-menu__link lp-mobile-menu__link--cta" @onclick="ToggleMenu">Contact Us</a>
+        </div>
+    }
 
-    <MudMainContent>
+    <main class="lp-main">
         @Body
-        <footer class="lp-footer">
-            <MudContainer MaxWidth="MaxWidth.Large">
-                <MudGrid>
-                    <MudItem xs="12" sm="4">
-                        <MudText Typo="Typo.h6" Style="color:#C9A84C;font-family:'Playfair Display',serif;font-weight:700;margin-bottom:12px;">LOGIN PUBLIC</MudText>
-                        <MudText Typo="Typo.body2" Style="color:#9EAAB5;line-height:1.7;">
-                            Public relations and international affairs agency based in Sarajevo, Bosnia and Herzegovina.
-                        </MudText>
-                    </MudItem>
-                    <MudItem xs="12" sm="4">
-                        <MudText Typo="Typo.subtitle1" Style="color:#fff;font-weight:600;margin-bottom:12px;">Quick Links</MudText>
-                        <MudStack Spacing="1">
-                            <MudLink Href="/" Underline="Underline.None" Style="color:#9EAAB5;">Home</MudLink>
-                            <MudLink Href="/about" Underline="Underline.None" Style="color:#9EAAB5;">About Us</MudLink>
-                            <MudLink Href="/services" Underline="Underline.None" Style="color:#9EAAB5;">Services</MudLink>
-                            <MudLink Href="/contact" Underline="Underline.None" Style="color:#9EAAB5;">Contact</MudLink>
-                        </MudStack>
-                    </MudItem>
-                    <MudItem xs="12" sm="4">
-                        <MudText Typo="Typo.subtitle1" Style="color:#fff;font-weight:600;margin-bottom:12px;">Contact</MudText>
-                        <MudStack Spacing="1">
-                            <MudText Typo="Typo.body2" Style="color:#9EAAB5;">Sarajevo, Bosnia and Herzegovina</MudText>
-                            <MudLink Href="mailto:info@loginpublic.ba" Underline="Underline.None" Style="color:#9EAAB5;">info@loginpublic.ba</MudLink>
-                        </MudStack>
-                    </MudItem>
-                </MudGrid>
-                <MudDivider Style="border-color:#1E2E3E;margin:32px 0 16px;" />
-                <MudText Typo="Typo.caption" Style="color:#5A6A75;text-align:center;display:block;">
-                    &copy; @DateTime.Now.Year Login Public d.o.o. All rights reserved.
-                </MudText>
-            </MudContainer>
-        </footer>
-    </MudMainContent>
-</MudLayout>
+    </main>
+
+    <footer class="lp-footer">
+        <div class="lp-footer__inner">
+            <div class="lp-footer__brand">
+                <span class="lp-footer__logo">Login Public</span>
+                <p class="lp-footer__tagline">Public relations & international affairs agency. Sarajevo, Bosnia and Herzegovina.</p>
+            </div>
+            <div class="lp-footer__col">
+                <h4 class="lp-footer__heading">Navigation</h4>
+                <a href="/" class="lp-footer__link">Home</a>
+                <a href="/about" class="lp-footer__link">About Us</a>
+                <a href="/services" class="lp-footer__link">Services</a>
+                <a href="/contact" class="lp-footer__link">Contact</a>
+            </div>
+            <div class="lp-footer__col">
+                <h4 class="lp-footer__heading">Contact</h4>
+                <span class="lp-footer__link">Sarajevo, BiH</span>
+                <a href="mailto:info@loginpublic.ba" class="lp-footer__link">info@loginpublic.ba</a>
+                <span class="lp-footer__link">+387 33 000 000</span>
+            </div>
+        </div>
+        <div class="lp-footer__bottom">
+            <span>&copy; @DateTime.Now.Year Login Public d.o.o. All rights reserved.</span>
+        </div>
+    </footer>
+</div>
 
 @code {
-    bool _drawerOpen = false;
+    bool _menuOpen;
+    bool _scrolled;
 
-    void ToggleDrawer() => _drawerOpen = !_drawerOpen;
+    void ToggleMenu() => _menuOpen = !_menuOpen;
 
     readonly MudTheme _theme = new()
     {

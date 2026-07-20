@@ -3,144 +3,131 @@
 
 <PageTitle>Contact — Login Public</PageTitle>
 
-<!-- PAGE HEADER -->
-<section class="lp-page-header">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">GET IN TOUCH</MudText>
-        <MudText Typo="Typo.h2" Style="font-family:'Playfair Display',serif;color:#fff;font-weight:700;margin-top:12px;">
-            Contact Us
-        </MudText>
-        <MudText Typo="Typo.h6" Style="color:#9EAAB5;margin-top:16px;">
-            We'd love to hear from you. Reach out and we'll respond within 24 hours.
-        </MudText>
-    </MudContainer>
+<section class="lp-page-hero">
+    <div class="lp-container">
+        <span class="lp-overline lp-overline--light">Get In Touch</span>
+        <h1 class="lp-page-hero__title">Contact Us</h1>
+        <p class="lp-page-hero__sub">We respond within 24 hours.</p>
+    </div>
 </section>
 
-<!-- CONTACT SECTION -->
-<section style="padding:96px 0;background:#fff;">
-    <MudContainer MaxWidth="MaxWidth.Large">
-        <MudGrid Spacing="8">
-            <!-- INFO -->
-            <MudItem xs="12" md="4">
-                <MudText Typo="Typo.h5" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin-bottom:32px;">
-                    Let's Start a Conversation
-                </MudText>
-                <MudStack Spacing="5">
-                    @foreach (var info in _contactInfo)
-                    {
-                        <MudStack Row="true" AlignItems="AlignItems.Start" Spacing="3">
-                            <MudPaper Elevation="0" Style="background:#F7F8FA;border-radius:12px;padding:12px;min-width:48px;display:flex;align-items:center;justify-content:center;">
-                                <MudIcon Icon="@info.Icon" Style="color:#C9A84C;" />
-                            </MudPaper>
-                            <div>
-                                <MudText Typo="Typo.subtitle2" Style="color:#0D1B2A;font-weight:700;margin-bottom:2px;">@info.Label</MudText>
-                                <MudText Typo="Typo.body2" Style="color:#718096;">@info.Value</MudText>
-                            </div>
-                        </MudStack>
-                    }
-                </MudStack>
-            </MudItem>
+<section class="lp-section lp-section--white">
+    <div class="lp-container lp-contact-layout">
 
-            <!-- FORM -->
-            <MudItem xs="12" md="8">
-                @if (_submitted)
+        <!-- INFO -->
+        <div class="lp-contact-info">
+            <h2 class="lp-heading lp-heading--md">Let's start a conversation</h2>
+            <p class="lp-body">Whether you need strategic PR support, international affairs guidance, or just want to explore how we can help — we'd love to hear from you.</p>
+
+            <div class="lp-contact-details">
+                @foreach (var item in _info)
                 {
-                    <MudPaper Elevation="0" Style="background:#F0FFF4;border:1px solid #9AE6B4;border-radius:16px;padding:48px;text-align:center;">
-                        <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="color:#38A169;font-size:4rem;margin-bottom:16px;" />
-                        <MudText Typo="Typo.h5" Style="color:#276749;font-weight:700;margin-bottom:12px;">Message Sent!</MudText>
-                        <MudText Typo="Typo.body1" Style="color:#2F855A;margin-bottom:24px;">
-                            Thank you for reaching out. We'll get back to you within 24 hours.
-                        </MudText>
-                        <MudButton Variant="Variant.Outlined" Style="border-color:#38A169;color:#38A169;"
-                                   OnClick="() => _submitted = false">Send Another Message</MudButton>
-                    </MudPaper>
+                    <div class="lp-contact-detail">
+                        <span class="lp-contact-detail__icon">@item.Icon</span>
+                        <div>
+                            <span class="lp-contact-detail__label">@item.Label</span>
+                            <span class="lp-contact-detail__value">@item.Value</span>
+                        </div>
+                    </div>
                 }
-                else
-                {
-                    <MudPaper Elevation="2" Style="border-radius:16px;padding:40px;">
-                        <MudText Typo="Typo.h6" Style="font-weight:700;color:#0D1B2A;margin-bottom:32px;">Send Us a Message</MudText>
-                        <MudForm @ref="_form" @bind-IsValid="_formValid">
-                            <MudGrid Spacing="3">
-                                <MudItem xs="12" sm="6">
-                                    <MudTextField @bind-Value="_model.FirstName" Label="First Name" Variant="Variant.Outlined"
-                                                  Required="true" RequiredError="First name is required." />
-                                </MudItem>
-                                <MudItem xs="12" sm="6">
-                                    <MudTextField @bind-Value="_model.LastName" Label="Last Name" Variant="Variant.Outlined"
-                                                  Required="true" RequiredError="Last name is required." />
-                                </MudItem>
-                                <MudItem xs="12">
-                                    <MudTextField @bind-Value="_model.Email" Label="Email Address" Variant="Variant.Outlined"
-                                                  Required="true" RequiredError="Email is required."
-                                                  InputType="InputType.Email" />
-                                </MudItem>
-                                <MudItem xs="12">
-                                    <MudTextField @bind-Value="_model.Organization" Label="Organization (optional)" Variant="Variant.Outlined" />
-                                </MudItem>
-                                <MudItem xs="12">
-                                    <MudSelect @bind-Value="_model.Service" Label="Service of Interest" Variant="Variant.Outlined">
-                                        <MudSelectItem Value="@("")">Select a service...</MudSelectItem>
-                                        <MudSelectItem Value="@("Strategic Communications")">Strategic Communications</MudSelectItem>
-                                        <MudSelectItem Value="@("International Relations")">International Relations</MudSelectItem>
-                                        <MudSelectItem Value="@("Media Relations")">Media Relations</MudSelectItem>
-                                        <MudSelectItem Value="@("Crisis Communications")">Crisis Communications</MudSelectItem>
-                                        <MudSelectItem Value="@("Other")">Other</MudSelectItem>
-                                    </MudSelect>
-                                </MudItem>
-                                <MudItem xs="12">
-                                    <MudTextField @bind-Value="_model.Message" Label="Message" Variant="Variant.Outlined"
-                                                  Required="true" RequiredError="Message is required."
-                                                  Lines="5" />
-                                </MudItem>
-                                <MudItem xs="12">
-                                    <MudButton Variant="Variant.Filled" Size="Size.Large" FullWidth="true"
-                                               Style="background-color:#0D1B2A;color:#fff;font-weight:700;padding:14px;"
-                                               OnClick="SubmitForm" Disabled="_submitting">
-                                        @if (_submitting)
-                                        {
-                                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Style="margin-right:8px;" />
-                                            <span>Sending...</span>
-                                        }
-                                        else
-                                        {
-                                            <span>Send Message</span>
-                                        }
-                                    </MudButton>
-                                </MudItem>
-                            </MudGrid>
-                        </MudForm>
-                    </MudPaper>
-                }
-            </MudItem>
-        </MudGrid>
-    </MudContainer>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="lp-contact-form-wrap">
+            @if (_submitted)
+            {
+                <div class="lp-success">
+                    <span class="lp-success__icon">✓</span>
+                    <h3 class="lp-success__title">Message sent!</h3>
+                    <p class="lp-success__body">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                    <button class="lp-btn lp-btn--outline" @onclick="() => _submitted = false">Send another message</button>
+                </div>
+            }
+            else
+            {
+                <form class="lp-form" @onsubmit="Submit" @onsubmit:preventDefault>
+                    <div class="lp-form__row">
+                        <div class="lp-form__group">
+                            <label class="lp-form__label">First Name *</label>
+                            <input class="lp-form__input @(ShowError(_model.FirstName) ? "lp-form__input--error" : "")"
+                                   @bind="_model.FirstName" @bind:event="oninput" placeholder="John" />
+                        </div>
+                        <div class="lp-form__group">
+                            <label class="lp-form__label">Last Name *</label>
+                            <input class="lp-form__input @(ShowError(_model.LastName) ? "lp-form__input--error" : "")"
+                                   @bind="_model.LastName" @bind:event="oninput" placeholder="Smith" />
+                        </div>
+                    </div>
+                    <div class="lp-form__group">
+                        <label class="lp-form__label">Email Address *</label>
+                        <input class="lp-form__input @(ShowError(_model.Email) ? "lp-form__input--error" : "")"
+                               type="email" @bind="_model.Email" @bind:event="oninput" placeholder="john@company.com" />
+                    </div>
+                    <div class="lp-form__group">
+                        <label class="lp-form__label">Organization</label>
+                        <input class="lp-form__input" @bind="_model.Organization" placeholder="Your company or organization" />
+                    </div>
+                    <div class="lp-form__group">
+                        <label class="lp-form__label">Service of Interest</label>
+                        <select class="lp-form__select" @bind="_model.Service">
+                            <option value="">Select a service...</option>
+                            <option>Strategic Communications</option>
+                            <option>International Relations</option>
+                            <option>Media Relations</option>
+                            <option>Crisis Communications</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="lp-form__group">
+                        <label class="lp-form__label">Message *</label>
+                        <textarea class="lp-form__textarea @(ShowError(_model.Message) ? "lp-form__input--error" : "")"
+                                  @bind="_model.Message" @bind:event="oninput" rows="5"
+                                  placeholder="Tell us about your needs..."></textarea>
+                    </div>
+                    @if (_attempted && !IsValid)
+                    {
+                        <p class="lp-form__error-msg">Please fill in all required fields.</p>
+                    }
+                    <button type="submit" class="lp-btn lp-btn--primary lp-btn--full" disabled="@_submitting">
+                        @(_submitting ? "Sending..." : "Send Message")
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
 </section>
 
 @code {
-    MudForm? _form;
-    bool _formValid;
-    bool _submitting;
-    bool _submitted;
+    record InfoItem(string Icon, string Label, string Value);
 
-    readonly ContactModel _model = new();
-
-    record ContactInfo(string Icon, string Label, string Value);
-
-    readonly ContactInfo[] _contactInfo =
+    readonly InfoItem[] _info =
     [
-        new(Icons.Material.Filled.LocationOn, "Address", "Sarajevo, Bosnia and Herzegovina"),
-        new(Icons.Material.Filled.Email, "Email", "info@loginpublic.ba"),
-        new(Icons.Material.Filled.Phone, "Phone", "+387 33 000 000"),
-        new(Icons.Material.Filled.AccessTime, "Business Hours", "Monday – Friday: 9:00 – 17:00"),
+        new("📍", "Address", "Sarajevo, Bosnia and Herzegovina"),
+        new("✉", "Email", "info@loginpublic.ba"),
+        new("📞", "Phone", "+387 33 000 000"),
+        new("🕐", "Hours", "Mon – Fri: 9:00 – 17:00"),
     ];
 
-    async Task SubmitForm()
-    {
-        await _form!.Validate();
-        if (!_formValid) return;
+    readonly ContactModel _model = new();
+    bool _submitting;
+    bool _submitted;
+    bool _attempted;
 
+    bool IsValid =>
+        !string.IsNullOrWhiteSpace(_model.FirstName) &&
+        !string.IsNullOrWhiteSpace(_model.LastName) &&
+        !string.IsNullOrWhiteSpace(_model.Email) &&
+        !string.IsNullOrWhiteSpace(_model.Message);
+
+    bool ShowError(string val) => _attempted && string.IsNullOrWhiteSpace(val);
+
+    async Task Submit()
+    {
+        _attempted = true;
+        if (!IsValid) return;
         _submitting = true;
-        await Task.Delay(1200);
+        await Task.Delay(1000);
         _submitting = false;
         _submitted = true;
     }
