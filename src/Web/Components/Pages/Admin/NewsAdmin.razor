@@ -1,0 +1,100 @@
+@page "/admin/news"
+@rendermode InteractiveServer
+@inject NewsService NewsSvc
+@inject NavigationManager Nav
+
+<PageTitle>News Admin — Login Public</PageTitle>
+
+<div class="lp-admin">
+    <div class="lp-admin__header">
+        <div>
+            <h1 class="lp-admin__title">News Articles</h1>
+            <p class="lp-admin__sub">@_articles.Count article(s) total</p>
+        </div>
+        <a href="/admin/news/edit/0" class="lp-btn lp-btn--primary">+ New Article</a>
+    </div>
+
+    @if (_articles.Count == 0)
+    {
+        <div class="lp-empty">No articles yet. <a href="/admin/news/edit/0">Create the first one.</a></div>
+    }
+    else
+    {
+        <div class="lp-admin-table-wrap">
+            <table class="lp-admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in _articles)
+                    {
+                        <tr>
+                            <td class="lp-admin-table__title">@a.Title</td>
+                            <td><span class="lp-news-cat">@a.Category</span></td>
+                            <td>
+                                @if (a.IsPublished)
+                                {
+                                    <span class="lp-status lp-status--published">Published</span>
+                                }
+                                else
+                                {
+                                    <span class="lp-status lp-status--draft">Draft</span>
+                                }
+                            </td>
+                            <td class="lp-admin-table__date">@a.PublishedAt.ToString("MMM d, yyyy")</td>
+                            <td class="lp-admin-table__actions">
+                                <a href="/admin/news/edit/@a.Id" class="lp-admin-action">Edit</a>
+                                @if (a.IsPublished)
+                                {
+                                    <a href="/news/@a.Slug" target="_blank" class="lp-admin-action">View</a>
+                                }
+                                <button class="lp-admin-action lp-admin-action--danger" @onclick="() => ConfirmDelete(a.Id)">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@if (_deleteId.HasValue)
+{
+    <div class="lp-modal-backdrop" @onclick="CancelDelete">
+        <div class="lp-modal" @onclick:stopPropagation>
+            <h3 class="lp-modal__title">Delete article?</h3>
+            <p class="lp-modal__body">This action cannot be undone.</p>
+            <div class="lp-modal__actions">
+                <button class="lp-btn lp-btn--outline" @onclick="CancelDelete">Cancel</button>
+                <button class="lp-btn lp-btn--danger" @onclick="DeleteConfirmed">Delete</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    List<Domain.Entities.NewsArticle> _articles = [];
+    int? _deleteId;
+
+    protected override async Task OnInitializedAsync() =>
+        _articles = await NewsSvc.GetAllAsync();
+
+    void ConfirmDelete(int id) => _deleteId = id;
+    void CancelDelete() => _deleteId = null;
+
+    async Task DeleteConfirmed()
+    {
+        if (_deleteId.HasValue)
+        {
+            await NewsSvc.DeleteAsync(_deleteId.Value);
+            _articles = await NewsSvc.GetAllAsync();
+            _deleteId = null;
+        }
+    }
+}

@@ -1,0 +1,88 @@
+@page "/news"
+@inject NewsService NewsSvc
+
+<PageTitle>News & Insights — Login Public</PageTitle>
+
+<section class="lp-page-hero">
+    <div class="lp-container">
+        <span class="lp-overline lp-overline--light">Latest</span>
+        <h1 class="lp-page-hero__title">News & Insights</h1>
+        <p class="lp-page-hero__sub">Commentary, press releases, and updates from Login Public.</p>
+    </div>
+</section>
+
+<section class="lp-section lp-section--white">
+    <div class="lp-container">
+        @if (_articles is null)
+        {
+            <div class="lp-loading">Loading...</div>
+        }
+        else if (_articles.Count == 0)
+        {
+            <div class="lp-empty">
+                <p>No articles published yet. Check back soon.</p>
+            </div>
+        }
+        else
+        {
+            <!-- Featured first article -->
+            <a href="/news/@_articles[0].Slug" class="lp-news-featured">
+                <div class="lp-news-featured__body">
+                    <span class="lp-news-cat">@_articles[0].Category</span>
+                    <h2 class="lp-news-featured__title">@_articles[0].Title</h2>
+                    <p class="lp-news-featured__summary">@_articles[0].Summary</p>
+                    <span class="lp-news-date">@_articles[0].PublishedAt.ToString("MMMM d, yyyy")</span>
+                </div>
+            </a>
+
+            @if (_articles.Count > 1)
+            {
+                <div class="lp-news-grid">
+                    @foreach (var a in _articles.Skip(1))
+                    {
+                        <a href="/news/@a.Slug" class="lp-news-card">
+                            <span class="lp-news-cat">@a.Category</span>
+                            <h3 class="lp-news-card__title">@a.Title</h3>
+                            <p class="lp-news-card__summary">@a.Summary</p>
+                            <span class="lp-news-date">@a.PublishedAt.ToString("MMMM d, yyyy")</span>
+                        </a>
+                    }
+                </div>
+            }
+
+            @if (_hasMore)
+            {
+                <div class="lp-news-more">
+                    <button class="lp-btn lp-btn--outline" @onclick="LoadMore" disabled="@_loading">
+                        @(_loading ? "Loading..." : "Load More")
+                    </button>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+@code {
+    List<Domain.Entities.NewsArticle>? _articles;
+    int _page = 1;
+    bool _hasMore, _loading;
+    const int PageSize = 9;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _articles = await NewsSvc.GetPublishedAsync(_page, PageSize);
+        var total = await NewsSvc.CountPublishedAsync();
+        _hasMore = total > _articles.Count;
+    }
+
+    async Task LoadMore()
+    {
+        _loading = true;
+        _page++;
+        var more = await NewsSvc.GetPublishedAsync(_page, PageSize);
+        _articles!.AddRange(more);
+        var total = await NewsSvc.CountPublishedAsync();
+        _hasMore = _articles.Count < total;
+        _loading = false;
+    }
+}

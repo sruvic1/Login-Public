@@ -1,0 +1,111 @@
+@page "/admin/news/edit/{Id:int}"
+@rendermode InteractiveServer
+@inject NewsService NewsSvc
+@inject NavigationManager Nav
+
+<PageTitle>@(IsNew ? "New Article" : "Edit Article") — Login Public</PageTitle>
+
+<div class="lp-admin">
+    <div class="lp-admin__header">
+        <div>
+            <h1 class="lp-admin__title">@(IsNew ? "New Article" : "Edit Article")</h1>
+        </div>
+        <a href="/admin/news" class="lp-btn lp-btn--outline">← Back</a>
+    </div>
+
+    <form class="lp-admin-form" @onsubmit="Save" @onsubmit:preventDefault>
+        <div class="lp-form__group">
+            <label class="lp-form__label">Title *</label>
+            <input class="lp-form__input" @bind="_m.Title" @bind:event="oninput" placeholder="Article title" />
+        </div>
+
+        <div class="lp-form__row">
+            <div class="lp-form__group">
+                <label class="lp-form__label">Category</label>
+                <select class="lp-form__select" @bind="_m.Category">
+                    <option>News</option>
+                    <option>Press Release</option>
+                    <option>Insights</option>
+                    <option>International Affairs</option>
+                    <option>Company Update</option>
+                </select>
+            </div>
+            <div class="lp-form__group">
+                <label class="lp-form__label">Published Date</label>
+                <input class="lp-form__input" type="date"
+                       value="@_m.PublishedAt.ToString("yyyy-MM-dd")"
+                       @onchange="e => _m.PublishedAt = DateTime.Parse(e.Value?.ToString() ?? DateTime.UtcNow.ToString())" />
+            </div>
+        </div>
+
+        <div class="lp-form__group">
+            <label class="lp-form__label">Summary <span style="color:#94A3B8;font-weight:400;">(shown in listing)</span></label>
+            <textarea class="lp-form__textarea" @bind="_m.Summary" rows="2"
+                      placeholder="Short description shown on the news listing page..."></textarea>
+        </div>
+
+        <div class="lp-form__group">
+            <label class="lp-form__label">Content *</label>
+            <textarea class="lp-form__textarea" @bind="_m.Content" rows="16"
+                      placeholder="Full article content. Use blank lines to separate paragraphs." style="font-family:monospace;"></textarea>
+        </div>
+
+        <div class="lp-admin-form__footer">
+            <label class="lp-checkbox">
+                <input type="checkbox" @bind="_m.IsPublished" />
+                <span>Published (visible on website)</span>
+            </label>
+            <div style="display:flex;gap:12px;">
+                <a href="/admin/news" class="lp-btn lp-btn--outline">Cancel</a>
+                <button type="submit" class="lp-btn lp-btn--primary" disabled="@_saving">
+                    @(_saving ? "Saving..." : (IsNew ? "Create Article" : "Save Changes"))
+                </button>
+            </div>
+        </div>
+
+        @if (_error is not null)
+        {
+            <p class="lp-form__error-msg" style="margin-top:8px;">@_error</p>
+        }
+    </form>
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    bool IsNew => Id == 0;
+
+    Domain.Entities.NewsArticle _m = new() { PublishedAt = DateTime.UtcNow };
+    bool _saving;
+    string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!IsNew)
+        {
+            var existing = await NewsSvc.GetByIdAsync(Id);
+            if (existing is not null) _m = existing;
+        }
+    }
+
+    async Task Save()
+    {
+        if (string.IsNullOrWhiteSpace(_m.Title) || string.IsNullOrWhiteSpace(_m.Content))
+        {
+            _error = "Title and Content are required.";
+            return;
+        }
+
+        _saving = true;
+        _error = null;
+        try
+        {
+            await NewsSvc.SaveAsync(_m);
+            Nav.NavigateTo("/admin/news");
+        }
+        catch (Exception ex)
+        {
+            _error = $"Save failed: {ex.Message}";
+            _saving = false;
+        }
+    }
+}

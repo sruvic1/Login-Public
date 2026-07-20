@@ -1,0 +1,50 @@
+@page "/news/{Slug}"
+@inject NewsService NewsSvc
+@inject NavigationManager Nav
+
+<PageTitle>@(_article?.Title ?? "Article") — Login Public</PageTitle>
+
+@if (_article is null)
+{
+    <section class="lp-page-hero">
+        <div class="lp-container">
+            <h1 class="lp-page-hero__title">Article not found</h1>
+        </div>
+    </section>
+}
+else
+{
+    <section class="lp-page-hero">
+        <div class="lp-container" style="max-width:800px;">
+            <span class="lp-news-cat lp-news-cat--light">@_article.Category</span>
+            <h1 class="lp-page-hero__title" style="margin-top:12px;">@_article.Title</h1>
+            <p class="lp-page-hero__sub">@_article.PublishedAt.ToString("MMMM d, yyyy")</p>
+        </div>
+    </section>
+
+    <section class="lp-section lp-section--white">
+        <div class="lp-container lp-article-body">
+            @if (!string.IsNullOrWhiteSpace(_article.Summary))
+            {
+                <p class="lp-article-lead">@_article.Summary</p>
+            }
+            <div class="lp-article-content">
+                @((MarkupString)_article.Content.Replace("\n", "<br/>"))
+            </div>
+            <div class="lp-article-footer">
+                <a href="/news" class="lp-btn lp-btn--outline">← Back to News</a>
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    Domain.Entities.NewsArticle? _article;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _article = await NewsSvc.GetBySlugAsync(Slug);
+    }
+}

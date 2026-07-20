@@ -1,5 +1,6 @@
 @page "/contact"
 @rendermode InteractiveServer
+@inject EmailService Email
 
 <PageTitle>Contact — Login Public</PageTitle>
 
@@ -14,11 +15,9 @@
 <section class="lp-section lp-section--white">
     <div class="lp-container lp-contact-layout">
 
-        <!-- INFO -->
         <div class="lp-contact-info">
             <h2 class="lp-heading lp-heading--md">Let's start a conversation</h2>
             <p class="lp-body">Whether you need strategic PR support, international affairs guidance, or just want to explore how we can help — we'd love to hear from you.</p>
-
             <div class="lp-contact-details">
                 @foreach (var item in _info)
                 {
@@ -33,7 +32,6 @@
             </div>
         </div>
 
-        <!-- FORM -->
         <div class="lp-contact-form-wrap">
             @if (_submitted)
             {
@@ -41,36 +39,43 @@
                     <span class="lp-success__icon">✓</span>
                     <h3 class="lp-success__title">Message sent!</h3>
                     <p class="lp-success__body">Thank you for reaching out. We'll get back to you within 24 hours.</p>
-                    <button class="lp-btn lp-btn--outline" @onclick="() => _submitted = false">Send another message</button>
+                    <button class="lp-btn lp-btn--outline" @onclick="Reset">Send another message</button>
                 </div>
             }
-            else
+            else if (_error)
+            {
+                <div class="lp-form-error-banner">
+                    <strong>Something went wrong.</strong> Please try again or email us directly at <a href="mailto:info@loginpublic.ba">info@loginpublic.ba</a>.
+                </div>
+            }
+
+            @if (!_submitted)
             {
                 <form class="lp-form" @onsubmit="Submit" @onsubmit:preventDefault>
                     <div class="lp-form__row">
                         <div class="lp-form__group">
                             <label class="lp-form__label">First Name *</label>
-                            <input class="lp-form__input @(ShowError(_model.FirstName) ? "lp-form__input--error" : "")"
-                                   @bind="_model.FirstName" @bind:event="oninput" placeholder="John" />
+                            <input class="lp-form__input @(ShowErr(_m.FirstName))"
+                                   @bind="_m.FirstName" @bind:event="oninput" placeholder="John" />
                         </div>
                         <div class="lp-form__group">
                             <label class="lp-form__label">Last Name *</label>
-                            <input class="lp-form__input @(ShowError(_model.LastName) ? "lp-form__input--error" : "")"
-                                   @bind="_model.LastName" @bind:event="oninput" placeholder="Smith" />
+                            <input class="lp-form__input @(ShowErr(_m.LastName))"
+                                   @bind="_m.LastName" @bind:event="oninput" placeholder="Smith" />
                         </div>
                     </div>
                     <div class="lp-form__group">
                         <label class="lp-form__label">Email Address *</label>
-                        <input class="lp-form__input @(ShowError(_model.Email) ? "lp-form__input--error" : "")"
-                               type="email" @bind="_model.Email" @bind:event="oninput" placeholder="john@company.com" />
+                        <input class="lp-form__input @(ShowErr(_m.Email))" type="email"
+                               @bind="_m.Email" @bind:event="oninput" placeholder="john@company.com" />
                     </div>
                     <div class="lp-form__group">
                         <label class="lp-form__label">Organization</label>
-                        <input class="lp-form__input" @bind="_model.Organization" placeholder="Your company or organization" />
+                        <input class="lp-form__input" @bind="_m.Organization" placeholder="Your company or organization" />
                     </div>
                     <div class="lp-form__group">
                         <label class="lp-form__label">Service of Interest</label>
-                        <select class="lp-form__select" @bind="_model.Service">
+                        <select class="lp-form__select" @bind="_m.Service">
                             <option value="">Select a service...</option>
                             <option>Strategic Communications</option>
                             <option>International Relations</option>
@@ -81,16 +86,16 @@
                     </div>
                     <div class="lp-form__group">
                         <label class="lp-form__label">Message *</label>
-                        <textarea class="lp-form__textarea @(ShowError(_model.Message) ? "lp-form__input--error" : "")"
-                                  @bind="_model.Message" @bind:event="oninput" rows="5"
-                                  placeholder="Tell us about your needs..."></textarea>
+                        <textarea class="lp-form__textarea @(ShowErr(_m.Message))"
+                                  @bind="_m.Message" @bind:event="oninput"
+                                  rows="5" placeholder="Tell us about your needs..."></textarea>
                     </div>
                     @if (_attempted && !IsValid)
                     {
                         <p class="lp-form__error-msg">Please fill in all required fields.</p>
                     }
-                    <button type="submit" class="lp-btn lp-btn--primary lp-btn--full" disabled="@_submitting">
-                        @(_submitting ? "Sending..." : "Send Message")
+                    <button type="submit" class="lp-btn lp-btn--primary lp-btn--full" disabled="@_sending">
+                        @(_sending ? "Sending..." : "Send Message")
                     </button>
                 </form>
             }
@@ -109,27 +114,45 @@
         new("🕐", "Hours", "Mon – Fri: 9:00 – 17:00"),
     ];
 
-    readonly ContactModel _model = new();
-    bool _submitting;
-    bool _submitted;
-    bool _attempted;
+    readonly ContactModel _m = new();
+    bool _sending, _submitted, _attempted, _error;
 
     bool IsValid =>
-        !string.IsNullOrWhiteSpace(_model.FirstName) &&
-        !string.IsNullOrWhiteSpace(_model.LastName) &&
-        !string.IsNullOrWhiteSpace(_model.Email) &&
-        !string.IsNullOrWhiteSpace(_model.Message);
+        !string.IsNullOrWhiteSpace(_m.FirstName) &&
+        !string.IsNullOrWhiteSpace(_m.LastName) &&
+        !string.IsNullOrWhiteSpace(_m.Email) &&
+        !string.IsNullOrWhiteSpace(_m.Message);
 
-    bool ShowError(string val) => _attempted && string.IsNullOrWhiteSpace(val);
+    string ShowErr(string val) =>
+        _attempted && string.IsNullOrWhiteSpace(val) ? "lp-form__input--error" : "";
 
     async Task Submit()
     {
         _attempted = true;
+        _error = false;
         if (!IsValid) return;
-        _submitting = true;
-        await Task.Delay(1000);
-        _submitting = false;
-        _submitted = true;
+
+        _sending = true;
+        try
+        {
+            await Email.SendContactAsync(_m.FirstName, _m.LastName, _m.Email,
+                _m.Organization, _m.Service, _m.Message);
+            _submitted = true;
+        }
+        catch
+        {
+            _error = true;
+        }
+        finally
+        {
+            _sending = false;
+        }
+    }
+
+    void Reset()
+    {
+        _submitted = _attempted = _error = false;
+        _m.FirstName = _m.LastName = _m.Email = _m.Organization = _m.Service = _m.Message = "";
     }
 
     class ContactModel
