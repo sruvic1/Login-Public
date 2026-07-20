@@ -1,0 +1,29 @@
+{
+  "realm": "loginpublic",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "lp-web",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "changeme",
+      "redirectUris": ["http://localhost:5000/*", "https://*"],
+      "webOrigins": ["http://localhost:5000"]
+    },
+    {
+      "clientId": "lp-api",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "changeme",
+      "bearerOnly": true
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Administrator" },
+      { "name": "editor", "description": "Urednik sadrzaja" }
+    ]
+  }
+}

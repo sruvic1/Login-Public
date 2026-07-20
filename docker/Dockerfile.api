@@ -1,0 +1,19 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY src/Api/Api.csproj Api/
+COPY src/Application/Application.csproj Application/
+COPY src/Domain/Domain.csproj Domain/
+COPY src/Infrastructure/Infrastructure.csproj Infrastructure/
+RUN dotnet restore Api/Api.csproj
+COPY src/Api/ Api/
+COPY src/Application/ Application/
+COPY src/Domain/ Domain/
+COPY src/Infrastructure/ Infrastructure/
+RUN dotnet publish Api/Api.csproj -c Release -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app .
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+ENTRYPOINT ["dotnet", "LoginPublic.Api.dll"]

@@ -1,0 +1,52 @@
+name: loginpublic
+
+services:
+  lp_api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    container_name: lp_api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      DOTNET_gcServer: "0"
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=${TEAM_DB_NAME};Username=${TEAM_DB_USER};Password=${TEAM_DB_PASSWORD}"
+      Keycloak__Authority: "https://auth.${BASE_DOMAIN}/realms/loginpublic"
+      Keycloak__Audience: "lp-api"
+      AllowedOrigins__0: "https://${BASE_DOMAIN}"
+      KeycloakAdmin__BaseUrl: "http://keycloak:8080"
+      KeycloakAdmin__Realm: "loginpublic"
+      KeycloakAdmin__ClientId: "lp-api"
+      KeycloakAdmin__ClientSecret: ${KEYCLOAK_API_CLIENT_SECRET}
+    mem_limit: 512m
+    networks: [ shared-infra ]
+
+  lp_web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.web
+    container_name: lp_web
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      DOTNET_gcServer: "0"
+      BackendApiUri: "http://lp_api:8080"
+      OpenIDConnectSettings__Authority: "https://auth.${BASE_DOMAIN}/realms/loginpublic"
+      KeycloakInternalUrl: "http://keycloak:8080/realms/loginpublic"
+      OpenIDConnectSettings__ClientId: "lp-web"
+      OpenIDConnectSettings__ClientSecret: ${KEYCLOAK_WEB_CLIENT_SECRET}
+      OpenIDConnectSettings__RequireHttpsMetadata: "false"
+    mem_limit: 512m
+    volumes:
+      - lp_dataprotection_keys:/keys
+    depends_on: [ lp_api ]
+    networks: [ shared-infra ]
+
+volumes:
+  lp_dataprotection_keys:
+
+networks:
+  shared-infra:
+    external: true

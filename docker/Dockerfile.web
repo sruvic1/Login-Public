@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY src/Web/Web.csproj Web/
+COPY src/Application/Application.csproj Application/
+COPY src/Domain/Domain.csproj Domain/
+RUN dotnet restore Web/Web.csproj
+COPY src/Web/ Web/
+COPY src/Application/ Application/
+COPY src/Domain/ Domain/
+RUN dotnet publish Web/Web.csproj -c Release -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app .
+ENTRYPOINT ["dotnet", "Web.dll"]
