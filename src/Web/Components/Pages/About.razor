@@ -1,0 +1,115 @@
+@page "/about"
+
+<PageTitle>About Us — Login Public</PageTitle>
+
+<!-- PAGE HEADER -->
+<section class="lp-page-header">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">ABOUT US</MudText>
+        <MudText Typo="Typo.h2" Style="font-family:'Playfair Display',serif;color:#fff;font-weight:700;margin-top:12px;">
+            Our Story
+        </MudText>
+    </MudContainer>
+</section>
+
+<!-- STORY -->
+<section style="padding:96px 0;background:#fff;">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudGrid Spacing="8" Style="align-items:center;">
+            <MudItem xs="12" md="6">
+                <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">OUR MISSION</MudText>
+                <MudText Typo="Typo.h4" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin:12px 0 24px;">
+                    Connecting Organizations with the World
+                </MudText>
+                <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;margin-bottom:16px;">
+                    Founded in Sarajevo, Login Public was built on the belief that effective communication and strong international relationships are the foundation of lasting success. We exist to help organizations — from emerging startups to established institutions — tell their stories and navigate the complex world of public affairs.
+                </MudText>
+                <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;margin-bottom:16px;">
+                    Our position in Sarajevo gives us a unique vantage point. Situated at the crossroads of East and West, we have developed an understanding of diverse cultural contexts, political dynamics, and communication norms that few agencies can match.
+                </MudText>
+                <MudText Typo="Typo.body1" Style="color:#4A5568;line-height:1.8;">
+                    Under the leadership of Nermin Ruvić, our team of seasoned professionals brings decades of combined experience in public relations, diplomacy, journalism, and strategic consulting.
+                </MudText>
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <div class="lp-about-image-placeholder">
+                    <MudIcon Icon="@Icons.Material.Filled.Business" Style="font-size:6rem;color:#C9A84C;opacity:0.4;" />
+                </div>
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
+</section>
+
+<!-- LEADERSHIP -->
+<section style="padding:96px 0;background:#F7F8FA;">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <div class="text-center" style="margin-bottom:56px;">
+            <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">LEADERSHIP</MudText>
+            <MudText Typo="Typo.h3" Style="font-family:'Playfair Display',serif;color:#0D1B2A;font-weight:700;margin-top:12px;">
+                Meet the Team
+            </MudText>
+        </div>
+        <MudGrid Justify="Justify.Center" Spacing="4">
+            @foreach (var member in _team)
+            {
+                <MudItem xs="12" sm="6" md="4">
+                    <MudPaper Elevation="1" Class="lp-team-card">
+                        <div class="lp-team-avatar">
+                            <MudIcon Icon="@Icons.Material.Filled.Person" Style="font-size:3rem;color:#C9A84C;" />
+                        </div>
+                        <MudText Typo="Typo.h6" Style="font-weight:700;color:#0D1B2A;margin:16px 0 4px;text-align:center;">@member.Name</MudText>
+                        <MudText Typo="Typo.body2" Style="color:#C9A84C;font-weight:600;text-align:center;margin-bottom:12px;">@member.Role</MudText>
+                        <MudText Typo="Typo.body2" Style="color:#718096;line-height:1.7;text-align:center;">@member.Bio</MudText>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>
+
+<!-- VALUES -->
+<section style="padding:96px 0;background:#0D1B2A;">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <div class="text-center" style="margin-bottom:56px;">
+            <MudText Typo="Typo.overline" Style="color:#C9A84C;font-weight:700;letter-spacing:3px;">OUR VALUES</MudText>
+            <MudText Typo="Typo.h3" Style="font-family:'Playfair Display',serif;color:#fff;font-weight:700;margin-top:12px;">
+                What Drives Us
+            </MudText>
+        </div>
+        <MudGrid Spacing="4">
+            @foreach (var v in _values)
+            {
+                <MudItem xs="12" sm="6" md="3">
+                    <div class="lp-dark-value-card">
+                        <MudIcon Icon="@v.Icon" Style="color:#C9A84C;font-size:2.4rem;margin-bottom:16px;" />
+                        <MudText Typo="Typo.h6" Style="color:#fff;font-weight:700;margin-bottom:10px;">@v.Title</MudText>
+                        <MudText Typo="Typo.body2" Style="color:#9EAAB5;line-height:1.7;">@v.Description</MudText>
+                    </div>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>
+
+@code {
+    record TeamMember(string Name, string Role, string Bio);
+    record OurValue(string Icon, string Title, string Description);
+
+    readonly TeamMember[] _team =
+    [
+        new("Nermin Ruvić", "Founder & CEO",
+            "A veteran communications professional with over a decade of experience in public relations and international affairs across the Western Balkans and Europe."),
+        new("Strategic Communications Team", "Senior Consultants",
+            "Our consultants bring backgrounds in diplomacy, journalism, and corporate communications to deliver integrated solutions."),
+        new("International Affairs Division", "Regional Experts",
+            "Specialists in EU affairs, regional geopolitics, and cross-border stakeholder engagement with extensive networks across the continent."),
+    ];
+
+    readonly OurValue[] _values =
+    [
+        new(Icons.Material.Filled.Verified, "Integrity", "We hold ourselves to the highest ethical standards in every engagement, ensuring trust and transparency with clients and stakeholders alike."),
+        new(Icons.Material.Filled.Public, "Global Mindset", "We think globally while acting locally, understanding that effective communication requires cultural intelligence and contextual awareness."),
+        new(Icons.Material.Filled.Lightbulb, "Strategic Thinking", "Every recommendation we make is grounded in research, data, and a deep understanding of the broader political and media landscape."),
+        new(Icons.Material.Filled.Star, "Excellence", "We are committed to delivering measurable results and exceeding expectations on every project we undertake."),
+    ];
+}
